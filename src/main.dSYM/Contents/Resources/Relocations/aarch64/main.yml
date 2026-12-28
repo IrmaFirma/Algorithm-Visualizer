@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/irmapreldzic/Desktop/Projects/algorithms-visualizer/Algorithm-Visualizer/src/main'
+relocations:     []
+...
