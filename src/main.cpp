@@ -29,6 +29,11 @@ void bubbleSort(vector<int>& arr, vector<Event>& events, Metrics& metrics) {
     }
 }
 
+void printMetrics(const Metrics& metrics) {
+    cout << "Total comparisons: " << metrics.comparisons << endl;
+    cout << "Total swaps: " << metrics.swaps << endl;
+}
+
 int main() {
 
     vector<int> inputVector = {64, 34, 25, 12, 22, 11, 90};
@@ -36,16 +41,7 @@ int main() {
     Metrics metrics;
     bubbleSort(inputVector, events, metrics);
 
-    for(int i = 0; i < events.size(); i++) {
-        cout << "Event Type: " << events[i].type << ", Index A: " << events[i].indexA << ", Index B: " << events[i].indexB << ", Array State: ";
-        for(int j = 0; j < events[i].arrayState.size(); j++) {
-            cout << events[i].arrayState[j] << " ";
-        }
-        cout << endl;
-    }
-
-    cout << "Total comparisons: " << metrics.comparisons << endl;
-    cout << "Total swaps: " << metrics.swaps << endl;
+    printMetrics(metrics);
 
     return 0;
 }
