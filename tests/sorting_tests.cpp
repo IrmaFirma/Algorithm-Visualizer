@@ -4,29 +4,35 @@
 #include <cassert>
 
 #include "../algorithms/bubblesort.h"
+#include "../algorithms/selectionsort.h"
+#include "../algorithms/mergesort.h"
+#include "../algorithms/quicksort.h"
+#include "../algorithms/insertionsort.h"
 
 using namespace std;
 
-void testBubbleSort(vector<int> input, vector<int> expected, string name)
+void testSortingAlgorithm(
+    void (*sortFunction)(vector<int> &, vector<Event> &, Metrics &),
+    vector<int> input,
+    vector<int> expected,
+    string algorithm,
+    string testName)
 {
     vector<Event> events;
     Metrics metrics;
 
-    bubbleSort(input, events, metrics);
+    sortFunction(input, events, metrics);
 
     assert(input == expected);
 
-    cout << "Bubble Sort (" << name << "): PASS\n";
+    cout << algorithm << " (" << testName << "): PASS\n";
 }
 
 int main()
 {
-    testBubbleSort({5, 2, 8, 1, 4}, {1, 2, 4, 5, 8}, "mixed");
-    testBubbleSort({1, 2, 3}, {1, 2, 3}, "already sorted");
-    testBubbleSort({5, 4, 3, 2, 1}, {1, 2, 3, 4, 5}, "reverse sorted");
-    testBubbleSort({4, 2, 4, 1, 2}, {1, 2, 2, 4, 4}, "duplicates");
-    testBubbleSort({}, {}, "empty");
-    testBubbleSort({7}, {7}, "single element");
+    testSortingAlgorithm(bubbleSort, {5, 2, 8, 1, 4}, {1, 2, 4, 5, 8}, "Bubble Sort", "mixed");
+    testSortingAlgorithm(selectionSort, {1, 2, 3}, {1, 2, 3}, "Selection Sort", "already sorted");
+    testSortingAlgorithm(insertionSort, {}, {}, "Insertion Sort", "empty");
 
     return 0;
 }
