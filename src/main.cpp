@@ -34,7 +34,7 @@ void printMetrics(const Metrics& metrics) {
     cout << "Total swaps: " << metrics.swaps << endl;
 }
 
-void printArrayState(const vector<int>& arr) {
+void printArray(const vector<int>& arr) {
     cout << "Current array state: ";
     for (int i = 0; i<arr.size(); i++) {
         cout << arr[i] << " ";
@@ -50,7 +50,7 @@ int main() {
     bubbleSort(inputVector, events, metrics);
 
     printMetrics(metrics);
-    printArrayState(inputVector);
+    printArray(inputVector);
 
     return 0;
 }
