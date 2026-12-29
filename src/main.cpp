@@ -7,8 +7,6 @@
 using namespace std;
 
 
-
-
 void printMetrics(const Metrics& metrics) {
     cout << "Total comparisons: " << metrics.comparisons << endl;
     cout << "Total swaps: " << metrics.swaps << endl;
@@ -22,15 +20,3 @@ void printArray(const vector<int>& arr) {
     cout << endl;
 }
 
-int main() {
-
-    vector<int> inputVector = {64, 34, 25, 12, 22, 11, 90};
-    vector<Event> events;
-    Metrics metrics;
-    bubbleSort(inputVector, events, metrics);
-
-    printMetrics(metrics);
-    printArray(inputVector);
-
-    return 0;
-}
