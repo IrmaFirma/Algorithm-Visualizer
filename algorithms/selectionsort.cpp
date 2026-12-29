@@ -1,9 +1,9 @@
 #include <iostream>
 #include <vector>
 #include <utility>
-#include "event.h"
-#include "metrics.h"
-#include "../algorithms/selectionsort.h"
+#include "../src/event.h"
+#include "../src/metrics.h"
+#include "selectionsort.h"
 using namespace std;
 
 void selectionSort(vector<int>& arr, vector<Event>& events, Metrics& metrics) {
