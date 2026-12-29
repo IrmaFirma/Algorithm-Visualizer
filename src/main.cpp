@@ -3,31 +3,11 @@
 #include <vector>
 #include "event.h"
 #include "metrics.h"
+#include "../algorithms/bubblesort.h"
 using namespace std;
 
 
-void bubbleSort(vector<int>& arr, vector<Event>& events, Metrics& metrics) {
-    int n = arr.size();
 
-    for (int i = 0; i < n - 1; i++) {
-        bool swapped = false;
-        for (int j = 0; j < n - i - 1; j++) {
-            metrics.comparisons++;
-            Event compareEvent = {"compare", j, j + 1, arr};
-            events.push_back(compareEvent);
-            if (arr[j] > arr[j + 1]) {
-                metrics.swaps++;
-                swap(arr[j], arr[j + 1]);
-                swapped = true;
-                Event swapEvent = {"swap", j, j + 1, arr};
-                events.push_back(swapEvent);
-            }
-        }
-        if (swapped == false) {
-            break;
-        }
-    }
-}
 
 void printMetrics(const Metrics& metrics) {
     cout << "Total comparisons: " << metrics.comparisons << endl;
