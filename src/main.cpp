@@ -2,19 +2,20 @@
 #include <iostream>
 #include <vector>
 #include "event.h"
+#include "metrics.h"
 using namespace std;
 
 
-void bubbleSort(vector<int>& arr, vector<Event>& events, int& comparisons, int& swaps) {
+void bubbleSort(vector<int>& arr, vector<Event>& events, Metrics& metrics) {
     int n = arr.size();
 
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - i - 1; j++) {
-            comparisons++;
+            metrics.comparisons++;
             Event compareEvent = {"compare", j, j + 1, arr};
             events.push_back(compareEvent);
             if (arr[j] > arr[j + 1]) {
-                swaps++;
+                metrics.swaps++;
                 swap(arr[j], arr[j + 1]);
                 Event swapEvent = {"swap", j, j + 1, arr};
                 events.push_back(swapEvent);
@@ -27,9 +28,8 @@ int main() {
 
     vector<int> inputVector = {64, 34, 25, 12, 22, 11, 90};
     vector<Event> events;
-    int comparisons = 0;
-    int swaps = 0;
-    bubbleSort(inputVector, events, comparisons, swaps);
+    Metrics metrics;
+    bubbleSort(inputVector, events, metrics);
 
     for(int i = 0; i < events.size(); i++) {
         cout << "Event Type: " << events[i].type << ", Index A: " << events[i].indexA << ", Index B: " << events[i].indexB << ", Array State: ";
@@ -39,8 +39,8 @@ int main() {
         cout << endl;
     }
 
-    cout << "Total comparisons: " << comparisons << endl;
-    cout << "Total swaps: " << swaps << endl;
+    cout << "Total comparisons: " << metrics.comparisons << endl;
+    cout << "Total swaps: " << metrics.swaps << endl;
 
     return 0;
 }
