@@ -23,6 +23,10 @@ void testSortingAlgorithm(
 
     sortFunction(input, events, metrics);
 
+    // check metrics and events
+    assert(!events.empty());
+    assert(metrics.comparisons > 0);
+
     assert(input == expected);
 
     cout << algorithm << " (" << testName << "): PASS\n";
