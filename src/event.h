@@ -14,7 +14,7 @@ struct Event
 // inline allows this function to be defined in the header file without causing multiple definition errors during linking
 inline void to_json(nlohmann::json &j, const Event &e) // j is the json object we are creating, e is the existing Event object
 {
-    // each field from e gets coppied to the corresponding json field in j
+    // each field from e gets copied to the corresponding json field in j
     j = nlohmann::json{
         {"type", e.type},
         {"indexA", e.indexA},
